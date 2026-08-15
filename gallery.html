@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Bloom Valley Nursery</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Bloom Valley Nursery</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="custom.html">Custom Page</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Gallery</h2>
+	<div class="gallery-grid">
+<img src="image/Client1_AppleTree.png" alt="Apple tree">
+<img src="image/Client1_BirchTree.png" alt="Birch tree">
+<img src="image/Client1_MapleTree.png" alt="Maple tree">
+<img src="image/Client1_AloePlant.png" alt="Aloe plant">
+<img src="image/Client1_SpiderPlant.png" alt="Spider plant">
+<img src="image/Client1_StringofPearls.png" alt="String of pearls plant">
+<img src="image/Client1_BirdHouse.png" alt="Bird house">
+<img src="image/Client1_PottingSoil.png" alt="Potting soil">
+<img src="image/Client1_WateringCan.png" alt="Watering can">
+	</div>
+    <p>Explore our plants and gardening products.</p>
+
+    <section>
+        <h3>Beautiful Plants</h3>
+        <p>Healthy plants for your home and garden.</p>
+        <button onclick="addToCart('Beautiful Plant')">Add to Cart</button>
+    </section>
+
+    <section>
+        <h3>Garden Products</h3>
+        <p>Products and supplies for your gardening needs.</p>
+        <button onclick="addToCart('Garden Product')">Add to Cart</button>
+    </section>
+
+    <section>
+        <h2>Shopping Cart</h2>
+        <button onclick="viewCart()">View Cart</button>
+        <button onclick="clearCart()">Clear Cart</button>
+		<button onclick="processOrder()">Process Order</button>
+        <p id="cartMessage"></p>
+    </section>
+</main>
+
+<footer>
+    <p>Bloom Valley Nursery</p>
+</footer>
+
+<script>
+function addToCart(item) {
+    let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+    cart.push(item);
+    sessionStorage.setItem("cart", JSON.stringify(cart));
+    document.getElementById("cartMessage").textContent = item + " added to cart";
+}
+
+function viewCart() {
+    let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        document.getElementById("cartMessage").textContent = "Your cart is empty";
+    } else {
+        document.getElementById("cartMessage").textContent =
+            "Shopping Cart: " + cart.join(", ");
+    }
+}
+
+function clearCart() {
+    sessionStorage.removeItem("cart");
+    document.getElementById("cartMessage").textContent = "Cart cleared";
+}
+
+function processOrder() {
+    sessionStorage.removeItem("cart");
+    alert("Thank you for your order.");
+}
+</script>
+</body>
+</html>		

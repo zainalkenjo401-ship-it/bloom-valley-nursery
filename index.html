@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Valley Nursery</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Bloom Valley Nursery</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="custom.html">Custom Page</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Welcome to Bloom Valley Nursery</h2>
+
+        <p>
+            Discover beautiful plants and products for your home and garden.
+        </p>
+
+        <section>
+            <h2>Shopping Promos</h2>
+            <p>Explore our products and seasonal selections.</p>
+            <a href="gallery.html">Shop Now</a>
+        </section>
+
+        <section>
+            <h2>Product Categories</h2>
+            <p>Find plants and gardening products for your needs.</p>
+        </section>
+
+        <section>
+            <h2>Featured Products</h2>
+            <p>Discover some of our featured nursery products.</p>
+        </section>
+    </main>
+
+    <footer>
+        <h3>Subscribe</h3>
+
+        <form id="subscribeForm">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+
+        <p>Bloom Valley Nursery</p>
+    </footer>
+
+<script>
+document.getElementById("subscribeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const email = document.getElementById("email").value;
+    localStorage.setItem("subscriberEmail", email);
+    alert("Thank you for subscribing to Bloom Valley Nursery");
+    this.reset();
+});
+</script>
+</body>
+</html>
